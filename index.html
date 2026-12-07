@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -6,18 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Una invitación para vos 💜</title>
 
-<!-- Google Identity Services -->
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 
 <style>
 :root {
     --ink: #24243a;
     --muted: #77778b;
-    --purple: #8b5cf6;
-    --purple-dark: #7041d8;
-    --pink: #f5b8d0;
-    --bg: #fff7fb;
-    --card: #ffffff;
+    --accent: #6c63ff;
 }
 
 * {
@@ -27,34 +21,268 @@
 body {
     margin: 0;
     min-height: 100vh;
+    display: grid;
+    place-items: center;
     padding: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Segoe UI', Arial, sans-serif;
+    font-family: "Segoe UI", sans-serif;
     color: var(--ink);
     background:
-        radial-gradient(circle at 10% 15%, #fce7f3 0, transparent 28%),
-        radial-gradient(circle at 90% 85%, #ede9fe 0, transparent 30%),
-        var(--bg);
+        radial-gradient(circle at 12% 18%, #ffe1e9 0 9%, transparent 9.3%),
+        radial-gradient(circle at 88% 82%, #e2e0ff 0 11%, transparent 11.3%),
+        linear-gradient(135deg, #f7f5ff, #fff7f2);
+    overflow-x: hidden;
+}
+
+.float {
+    position: fixed;
+    font-size: 35px;
+    opacity: .8;
+    animation: bob 4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.f1 { top: 9%; left: 9%; }
+.f2 { top: 17%; right: 11%; animation-delay: 1s; }
+.f3 { bottom: 12%; left: 13%; animation-delay: 2s; }
+.f4 { bottom: 16%; right: 8%; animation-delay: .5s; }
+
+@keyframes bob {
+    0%,100% { translate: 0 0; }
+    50% { translate: 0 -12px; }
 }
 
 .card {
-    width: 100%;
-    max-width: 520px;
-    padding: 38px 30px;
-    text-align: center;
-    background: var(--card);
-    border: 1px solid #f1e7f3;
+    width: min(100%, 560px);
+    background: rgba(255,255,255,.94);
+    border: 1px solid white;
     border-radius: 28px;
-    box-shadow: 0 18px 55px rgba(88, 54, 110, 0.12);
-    animation: aparecer .5s ease;
+    padding: clamp(28px, 6vw, 52px);
+    text-align: center;
+    box-shadow: 0 24px 70px rgba(61,48,110,.13);
 }
 
-@keyframes aparecer {
+.tag {
+    display: inline-flex;
+    padding: 8px 13px;
+    border-radius: 999px;
+    background: #f0efff;
+    color: #5e58c9;
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.sticker {
+    font-size: 62px;
+    margin: 20px 0 8px;
+    display: block;
+}
+
+h1 {
+    font-size: clamp(28px, 6vw, 40px);
+    line-height: 1.12;
+    margin: 12px 0;
+    letter-spacing: -.04em;
+}
+
+p {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.65;
+    margin: 12px auto 26px;
+    max-width: 390px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+button {
+    border: 0;
+    border-radius: 14px;
+    padding: 14px 22px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    opacity: .65;
+    cursor: wait;
+    transform: none;
+}
+
+button:focus-visible {
+    outline: 3px solid #aaa5ff;
+    outline-offset: 3px;
+}
+
+.yes {
+    color: white;
+    background: var(--accent);
+    box-shadow: 0 9px 20px #6c63ff38;
+}
+
+.yes:hover:not(:disabled) {
+    background: #554de0;
+}
+
+.no {
+    color: #55556b;
+    background: #f0f0f5;
+}
+
+.no:hover:not(:disabled) {
+    background: #e7e7ef;
+}
+
+/* SELECTOR DE FECHA Y HORA */
+
+.schedule {
+    width: min(100%, 320px);
+    margin: 8px auto 0;
+    display: grid;
+    gap: 9px;
+    text-align: left;
+}
+
+.schedule label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #55556b;
+    margin-top: 4px;
+}
+
+.schedule input {
+    width: 100%;
+    border: 1px solid #e3e2ee;
+    border-radius: 12px;
+    padding: 12px;
+    font: inherit;
+    color: var(--ink);
+    background: #fbfaff;
+}
+
+.schedule button {
+    margin-top: 9px;
+    width: 100%;
+}
+
+.form-error {
+    color: #bd4661;
+    font-size: 13px;
+    margin: 2px 0 0;
+    text-align: center;
+}
+
+.small {
+    margin-top: 25px;
+    font-size: 12px;
+    color: #a0a0ae;
+}
+
+.hidden {
+    display: none;
+}
+
+.fade {
+    animation: appear .35s ease both;
+}
+
+.download {
+    margin-top: 12px;
+    background: #eeeefe;
+    color: #514bbd;
+    width: 100%;
+}
+
+.calendar-button {
+    margin-top: 10px;
+    background: #f0efff;
+    color: #514bbd;
+    width: 100%;
+}
+
+.calendar-status {
+    color: #77778b;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 14px auto 0;
+    overflow-wrap: anywhere;
+}
+
+.calendar-status a {
+    display: inline-block;
+    margin-top: 8px;
+    color: #514bbd;
+    font-weight: 700;
+}
+
+/* TRES PERRITOS EN UNA SOLA FILA */
+
+.dog-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 5px;
+    width: 100%;
+    margin: 18px auto;
+    overflow: hidden;
+}
+
+.dog-sticker {
+    display: block;
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 120px;
+    height: 135px;
+    object-fit: contain;
+    margin: 0;
+}
+
+/* SPINNER */
+
+.spinner {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    margin-right: 8px;
+    vertical-align: -3px;
+    border: 2px solid rgba(255,255,255,.4);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin .7s linear infinite;
+}
+
+.no .spinner,
+.download .spinner,
+.calendar-button .spinner {
+    border-color: rgba(81,75,189,.25);
+    border-top-color: #514bbd;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ANIMACIONES */
+
+@keyframes appear {
     from {
         opacity: 0;
-        transform: translateY(12px);
+        transform: translateY(10px);
     }
     to {
         opacity: 1;
@@ -62,154 +290,38 @@ body {
     }
 }
 
-.sticker {
-    font-size: 48px;
-    margin-bottom: 12px;
-}
+/* RESPONSIVE */
 
-h1 {
-    font-size: 27px;
-    margin: 0 0 16px;
-    line-height: 1.3;
-}
+@media(max-width: 420px) {
 
-p {
-    color: var(--muted);
-    font-size: 16px;
-    line-height: 1.6;
-    margin: 0 0 24px;
-}
+    body {
+        padding: 14px;
+    }
 
-.botones {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-top: 24px;
-}
-
-button {
-    border: none;
-    border-radius: 14px;
-    padding: 13px 25px;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: .2s ease;
-}
-
-button:hover {
-    transform: translateY(-2px);
-}
-
-button:disabled {
-    opacity: .6;
-    cursor: wait;
-    transform: none;
-}
-
-.btn-si {
-    color: white;
-    background: var(--purple);
-    box-shadow: 0 6px 16px rgba(139, 92, 246, .22);
-}
-
-.btn-si:hover {
-    background: var(--purple-dark);
-}
-
-.btn-no {
-    color: #65566d;
-    background: #f3edf5;
-}
-
-.btn-no:hover {
-    background: #eadfee;
-}
-
-.btn-secundario {
-    color: #765b84;
-    background: #f8f1fa;
-}
-
-input {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #e5d8eb;
-    border-radius: 12px;
-    font-size: 16px;
-    color: var(--ink);
-    background: #fff;
-    margin-bottom: 14px;
-    outline: none;
-}
-
-input:focus {
-    border-color: var(--purple);
-    box-shadow: 0 0 0 3px rgba(139, 92, 246, .12);
-}
-
-.campos {
-    text-align: left;
-    margin-top: 22px;
-}
-
-.campos label {
-    display: block;
-    margin-bottom: 7px;
-    color: #62566c;
-    font-weight: 600;
-    font-size: 14px;
-}
-
-.perritos {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-    margin: 25px auto 5px;
-}
-
-.perritos img {
-    width: 29%;
-    max-width: 105px;
-    height: 100px;
-    object-fit: contain;
-}
-
-.mensaje-final {
-    color: #8b5cf6;
-    font-weight: 600;
-}
-
-.estado-calendar {
-    margin-top: 18px;
-    font-size: 14px;
-    line-height: 1.5;
-    color: #77778b;
-}
-
-.oculto {
-    display: none;
-}
-
-.pie {
-    margin-top: 25px;
-    font-size: 12px;
-    color: #aaa0b0;
-}
-
-@media (max-width: 480px) {
     .card {
-        padding: 30px 20px;
+        padding: 25px 20px;
     }
 
-    h1 {
-        font-size: 24px;
+    .buttons {
+        flex-direction: column;
     }
 
-    .perritos img {
-        height: 80px;
+    .buttons button {
+        width: 100%;
+    }
+
+    .dog-container {
+        gap: 2px;
+        margin: 15px auto;
+    }
+
+    .dog-sticker {
+        height: 105px;
+        max-width: 33.33%;
+    }
+
+    .float {
+        font-size: 26px;
     }
 }
 </style>
@@ -217,234 +329,127 @@ input:focus {
 
 <body>
 
+<span class="float f1">✦</span>
+<span class="float f2">🌼</span>
+<span class="float f3">💌</span>
+<span class="float f4">✨</span>
+
 <main class="card">
 
-    <!-- PANTALLA INICIAL -->
-    <section id="pantallaInicio">
-        <div class="sticker">💌</div>
+    <span class="tag">Una propuesta especial ✦</span>
 
-        <h1>Karen, tengo una pregunta para vos...</h1>
+    <section id="screen" class="fade">
 
-        <p>
+        <span class="sticker" id="sticker">👀</span>
+
+        <h1 id="title">Karen, tengo una pregunta para vos...</h1>
+
+        <p id="message">
             ¿Te gustaría que salgamos algún día?
             Podemos tomar algo, charlar y pasar un lindo rato. 😊
         </p>
 
-        <div class="botones">
-            <button class="btn-si" onclick="aceptarInvitacion('aceptacion_inicial')">
-                ¡Sí, me gustaría! 💜
+        <div class="buttons" id="buttons">
+
+            <button class="yes" id="yesBtn">
+                ¡Sí, me encantaría! 💜
             </button>
 
-            <button class="btn-no" onclick="mostrarPantalla('pantallaDuda')">
-                No
+            <button class="no" id="noBtn">
+                No por ahora
             </button>
+
         </div>
+
     </section>
 
-    <!-- PRIMERA DUDA -->
-    <section id="pantallaDuda" class="oculto">
-        <div class="sticker">🥺</div>
-
-        <h1>¿Estás segura?</h1>
-
-        <p>
-            Quizás podríamos pasar un lindo momento.
-            Igual, no quiero que te sientas comprometida. 💗
-        </p>
-
-        <div class="botones">
-            <button class="btn-si" onclick="aceptarInvitacion('aceptacion_segunda_oportunidad')">
-                Bueno, lo pienso 💜
-            </button>
-
-            <button class="btn-no" onclick="mostrarPantalla('pantallaUltima')">
-                Sí, estoy segura
-            </button>
-        </div>
-    </section>
-
-    <!-- ÚLTIMA OPORTUNIDAD -->
-    <section id="pantallaUltima" class="oculto">
-        <div class="sticker">👉👈</div>
-
-        <h1>¿Porfis? 💜</h1>
-
-        <p>
-            Prometo que la idea es simplemente pasar un lindo rato.
-            Sin presiones. 😊
-        </p>
-
-        <div class="botones">
-            <button class="btn-si" onclick="aceptarInvitacion('aceptacion_ultima_oportunidad')">
-                Está bien, acepto 💕
-            </button>
-
-            <button class="btn-no" onclick="rechazarDefinitivamente()">
-                No, gracias
-            </button>
-        </div>
-    </section>
-
-    <!-- RECHAZO DEFINITIVO -->
-    <section id="pantallaRechazo" class="oculto">
-        <div class="sticker">🌷</div>
-
-        <h1>Está todo bien, de verdad</h1>
-
-        <p>
-            Gracias por ser sincera.
-            No voy a insistir. ¡Que tengas un lindo día! 😊
-        </p>
-    </section>
-
-    <!-- SELECCIÓN DEL PLAN -->
-    <section id="pantallaFecha" class="oculto">
-        <div class="sticker">📅</div>
-
-        <h1>¡Entonces tenemos un plan! 💜</h1>
-
-        <p>
-            Ahora solo falta elegir cuándo.
-            ¿Qué día te quedaría cómodo?
-        </p>
-
-        <div class="campos">
-            <label for="fecha">Elegí una fecha:</label>
-            <input type="date" id="fecha">
-
-            <label for="hora">¿A qué hora te gustaría?</label>
-            <input type="time" id="hora">
-        </div>
-
-        <div class="botones">
-            <button class="btn-si" onclick="confirmarPlan()">
-                Confirmar 💕
-            </button>
-        </div>
-    </section>
-
-    <!-- CONFIRMACIÓN -->
-    <section id="pantallaConfirmacion" class="oculto">
-        <div class="sticker">🥰</div>
-
-        <h1>¡Plan encaminado!</h1>
-
-        <p>
-            Me alegra que hayas aceptado.
-            ¡Ya tenemos algo lindo por delante! 💜
-        </p>
-
-        <div id="resumenPlan" class="mensaje-final"></div>
-
-        <div class="perritos">
-            <img src="perrito-bailando.gif" alt="Perrito bailando">
-            <img src="perrito-bailando.gif" alt="Perrito bailando">
-            <img src="perrito-bailando.gif" alt="Perrito bailando">
-        </div>
-
-        <div class="botones">
-            <button
-                id="btnGoogleCalendar"
-                class="btn-si"
-                onclick="crearInvitacionGoogleCalendar()">
-                📅 Crear invitación en Google Calendar
-            </button>
-        </div>
-
-        <div id="estadoCalendar" class="estado-calendar"></div>
-    </section>
-
-    <div class="pie">
-        Hecho con cariño 💜
+    <div class="small">
+        Hecho con un poquito de valentía y buena onda.
     </div>
 
 </main>
 
 <script>
 
-/* =====================================================
-   CONFIGURACIÓN DE GOOGLE SHEETS
-===================================================== */
+// ======================================
+// CONFIGURACIÓN
+// ======================================
 
 const GOOGLE_SCRIPT_URL =
     'https://script.google.com/macros/s/AKfycbw7CzzlkMFOyYZWHos-YUcgkPAkCg1MC6fWMR635VUFjaOOaP7PS7oUHAIAIxoAPyWk-w/exec';
 
-
-/* =====================================================
-   CONFIGURACIÓN DE GOOGLE CALENDAR
-===================================================== */
-
-// ID de cliente OAuth creado en Google Cloud
 const GOOGLE_CLIENT_ID =
-    '749280931423-j7q70f2v1qrto4vfnvblo9m5iefhkhlj.apps.googleusercontent.com';
+    '749280931423-j7q70f2v1qrto4vfnvblo9m5iefhlkhlj.apps.googleusercontent.com';
 
-// Tu correo: recibirás la invitación como asistente
-const CORREO_INVITADO =
-    'flixromer443@gmail.com';
+const CORREO_INVITADO = 'flixromer443@gmail.com';
 
-// Permiso necesario para crear eventos
 const GOOGLE_CALENDAR_SCOPE =
     'https://www.googleapis.com/auth/calendar.events';
 
-// Zona horaria de Argentina
 const ZONA_HORARIA =
     'America/Argentina/Buenos_Aires';
+
+const STORAGE_KEY = 'invitacion_respuestas';
 
 let tokenClient = null;
 let planSeleccionado = null;
 
 
-/* =====================================================
-   VARIABLES
-===================================================== */
+// ======================================
+// REGISTRO LOCAL
+// ======================================
 
-let respuestaActual = null;
+function obtenerRespuestas() {
 
-
-/* =====================================================
-   NAVEGACIÓN ENTRE PANTALLAS
-===================================================== */
-
-function mostrarPantalla(id) {
-
-    const pantallas = [
-        'pantallaInicio',
-        'pantallaDuda',
-        'pantallaUltima',
-        'pantallaRechazo',
-        'pantallaFecha',
-        'pantallaConfirmacion'
-    ];
-
-    pantallas.forEach(pantalla => {
-        document.getElementById(pantalla).classList.add('oculto');
-    });
-
-    document.getElementById(id).classList.remove('oculto');
+    try {
+        return JSON.parse(
+            localStorage.getItem(STORAGE_KEY) || '[]'
+        );
+    } catch (error) {
+        console.error(error);
+        return [];
+    }
 }
 
 
-/* =====================================================
-   REGISTRO DE RESPUESTAS
-===================================================== */
+// ======================================
+// GUARDAR EN LOCALSTORAGE Y GOOGLE SHEETS
+// ======================================
 
-async function guardarRespuesta(registro) {
+async function guardarRespuesta(respuesta, etapa, plan = null) {
+
+    const registro = {
+        respuesta: respuesta,
+        etapa: etapa,
+        fecha: new Date().toISOString()
+    };
+
+    if (plan) {
+        registro.plan = plan;
+    }
 
     try {
 
-        // Guardado local como respaldo
-        const registrosLocales = JSON.parse(
-            localStorage.getItem('invitacion_respuestas') || '[]'
-        );
+        const respuestas = obtenerRespuestas();
 
-        registrosLocales.push(registro);
+        respuestas.push(registro);
 
         localStorage.setItem(
-            'invitacion_respuestas',
-            JSON.stringify(registrosLocales, null, 2)
+            STORAGE_KEY,
+            JSON.stringify(respuestas, null, 2)
         );
 
-        // Envío a Google Sheets
+    } catch (error) {
+
+        console.error('Error al guardar localmente:', error);
+
+        alert('No se pudo guardar el registro en este navegador.');
+
+        return false;
+    }
+
+    try {
+
         await fetch(GOOGLE_SCRIPT_URL, {
             method: 'POST',
             mode: 'no-cors',
@@ -454,123 +459,497 @@ async function guardarRespuesta(registro) {
             body: JSON.stringify(registro)
         });
 
-        console.log('Solicitud de registro enviada.');
-
-        return true;
+        console.log('Solicitud enviada a Google Sheets.');
 
     } catch (error) {
 
-        console.error('Error al enviar el registro:', error);
+        console.error('Error al enviar a Google Sheets:', error);
 
-        return false;
+    }
+
+    return true;
+}
+
+
+// ======================================
+// DESCARGAR REGISTROS COMO JSON
+// ======================================
+
+function descargarJSON() {
+
+    const respuestas = obtenerRespuestas();
+
+    const contenido = JSON.stringify(
+        respuestas,
+        null,
+        2
+    );
+
+    const archivo = new Blob(
+        [contenido],
+        { type: 'application/json' }
+    );
+
+    const url = URL.createObjectURL(archivo);
+
+    const enlace = document.createElement('a');
+
+    enlace.href = url;
+    enlace.download = 'respuestas_invitacion.json';
+
+    document.body.appendChild(enlace);
+
+    enlace.click();
+
+    enlace.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+
+// ======================================
+// ELEMENTOS
+// ======================================
+
+const screen = document.getElementById('screen');
+const sticker = document.getElementById('sticker');
+const title = document.getElementById('title');
+const message = document.getElementById('message');
+const buttons = document.getElementById('buttons');
+
+
+// ======================================
+// CONTROL DE CARGA
+// ======================================
+
+async function ejecutarConCarga(boton, texto, accion) {
+
+    if (!boton || boton.disabled) return;
+
+    const original = boton.innerHTML;
+
+    boton.disabled = true;
+    boton.innerHTML = `<span class="spinner"></span>${texto}`;
+
+    try {
+        await accion();
+    } finally {
+        boton.disabled = false;
+        boton.innerHTML = original;
     }
 }
 
 
-/* =====================================================
-   ACEPTAR INVITACIÓN
-===================================================== */
+// ======================================
+// CAMBIAR PANTALLA
+// ======================================
 
-async function aceptarInvitacion(etapa) {
+function mostrar(icono, encabezado, texto, acciones = '') {
 
-    respuestaActual = 'SI';
+    screen.classList.remove('fade');
 
-    await guardarRespuesta({
-        respuesta: 'SI',
-        etapa: etapa,
-        fecha: new Date().toISOString()
-    });
+    void screen.offsetWidth;
 
-    mostrarPantalla('pantallaFecha');
+    sticker.textContent = icono;
+    title.textContent = encabezado;
+    message.textContent = texto;
+    buttons.innerHTML = acciones;
+
+    screen.classList.add('fade');
 }
 
 
-/* =====================================================
-   RECHAZAR DEFINITIVAMENTE
-===================================================== */
+// ======================================
+// SELECTOR DE FECHA Y HORA
+// ======================================
 
-async function rechazarDefinitivamente() {
+function mostrarSelectorFecha(origen) {
 
-    await guardarRespuesta({
-        respuesta: 'NO',
-        etapa: 'rechazo_definitivo',
-        fecha: new Date().toISOString()
-    });
+    screen.classList.remove('fade');
 
-    mostrarPantalla('pantallaRechazo');
-}
+    void screen.offsetWidth;
 
+    sticker.textContent = '🗓️';
 
-/* =====================================================
-   CONFIRMAR FECHA Y HORA
-===================================================== */
+    title.textContent = '¡Buenísimo! Coordinemos 😊';
 
-async function confirmarPlan() {
+    message.textContent =
+        'Elegí qué día y a qué hora te gustaría que nos veamos.';
 
-    const fecha = document.getElementById('fecha').value;
-    const hora = document.getElementById('hora').value;
+    buttons.innerHTML = `
 
-    if (!fecha || !hora) {
-        alert('Por favor, elegí una fecha y una hora. 💜');
-        return;
-    }
+        <div class="schedule">
 
-    const [anio, mes, dia] = fecha.split('-').map(Number);
-    const fechaElegida = new Date(anio, mes - 1, dia);
+            <label for="fecha">Fecha</label>
+
+            <input
+                type="date"
+                id="fecha"
+                required
+            >
+
+            <label for="hora">Hora</label>
+
+            <input
+                type="time"
+                id="hora"
+                required
+            >
+
+            <button class="yes" id="confirmarPlan">
+                Confirmar propuesta 💜
+            </button>
+
+            <p class="form-error hidden" id="formError">
+                Elegí una fecha y una hora para continuar.
+            </p>
+
+        </div>
+
+    `;
+
+    const fecha = document.getElementById('fecha');
+    const hora = document.getElementById('hora');
 
     const hoy = new Date();
-    hoy.setHours(0, 0, 0, 0);
 
-    if (fechaElegida < hoy) {
-        alert('Elegí una fecha igual o posterior a hoy. 😊');
-        return;
-    }
+    const yyyy = hoy.getFullYear();
+    const mm = String(hoy.getMonth() + 1).padStart(2, '0');
+    const dd = String(hoy.getDate()).padStart(2, '0');
 
-    planSeleccionado = {
-        fecha: fecha,
-        hora: hora
-    };
+    fecha.min = `${yyyy}-${mm}-${dd}`;
 
-    const registro = {
-        respuesta: 'SI',
-        etapa: 'plan_confirmado',
-        fecha: new Date().toISOString(),
-        plan: {
-            fecha: fecha,
-            hora: hora,
-            origen: 'Invitación web'
-        }
-    };
+    document.getElementById('confirmarPlan')
+        .addEventListener('click', async (event) => {
 
-    await guardarRespuesta(registro);
+            const boton = event.currentTarget;
+            const error = document.getElementById('formError');
 
-    const fechaFormateada = fechaElegida.toLocaleDateString('es-AR', {
-        day: '2-digit',
-        month: 'long',
-        year: 'numeric'
-    });
+            if (!fecha.value || !hora.value) {
+                error.textContent =
+                    'Elegí una fecha y una hora para continuar.';
+                error.classList.remove('hidden');
+                return;
+            }
 
-    document.getElementById('resumenPlan').innerHTML =
-        `📅 ${fechaFormateada}<br>🕒 ${hora}`;
+            if (fecha.value < fecha.min) {
+                error.textContent = 'Elegí una fecha válida.';
+                error.classList.remove('hidden');
+                return;
+            }
 
-    document.getElementById('estadoCalendar').textContent = '';
+            const [anio, mes, dia] = fecha.value.split('-').map(Number);
+            const [horas, minutos] = hora.value.split(':').map(Number);
 
-    mostrarPantalla('pantallaConfirmacion');
+            const fechaElegida = new Date(anio, mes - 1, dia);
+
+            const ahora = new Date();
+
+            const hoyActual = new Date(
+                ahora.getFullYear(),
+                ahora.getMonth(),
+                ahora.getDate()
+            );
+
+            if (fechaElegida.getTime() === hoyActual.getTime()) {
+
+                if (
+                    horas < ahora.getHours() ||
+                    (
+                        horas === ahora.getHours() &&
+                        minutos <= ahora.getMinutes()
+                    )
+                ) {
+                    error.textContent =
+                        'Elegí un horario que todavía no haya pasado.';
+                    error.classList.remove('hidden');
+                    return;
+                }
+            }
+
+            error.classList.add('hidden');
+
+            await ejecutarConCarga(
+                boton,
+                'Confirmando...',
+                async () => {
+
+                    planSeleccionado = {
+                        fecha: fecha.value,
+                        hora: hora.value
+                    };
+
+                    const seleccion = {
+                        fecha: fecha.value,
+                        hora: hora.value,
+                        origen: origen
+                    };
+
+                    const guardado = await guardarRespuesta(
+                        'si',
+                        'plan_confirmado',
+                        seleccion
+                    );
+
+                    if (!guardado) return;
+
+                    const fechaFormateada =
+                        fechaElegida.toLocaleDateString('es-AR', {
+                            day: '2-digit',
+                            month: 'long',
+                            year: 'numeric'
+                        });
+
+                    mostrar(
+                        '🥳',
+                        '¡Plan encaminado!',
+                        `¡Genial! Elegiste el ${fechaFormateada} a las ${hora.value}. Después coordinamos el lugar. ¡Qué lindo!`,
+
+                        `
+                            <div class="dog-container">
+
+                                <img
+                                    src="perrito-bailando.gif"
+                                    class="dog-sticker"
+                                    alt="Perrito bailando"
+                                >
+
+                                <img
+                                    src="perrito-bailando.gif"
+                                    class="dog-sticker"
+                                    alt="Perrito bailando"
+                                >
+
+                                <img
+                                    src="perrito-bailando.gif"
+                                    class="dog-sticker"
+                                    alt="Perrito bailando"
+                                >
+
+                            </div>
+
+                            <button class="download" id="comprobanteBtn">
+                                🎟️ Descargar comprobante de cita
+                            </button>
+
+                            <button class="calendar-button" id="calendarBtn">
+                                📅 Agregar a Google Calendar
+                            </button>
+
+                            <div class="calendar-status" id="calendarStatus">
+                                Si querés, también podemos agregar la cita
+                                a Google Calendar. Es totalmente opcional.
+                            </div>
+                        `
+                    );
+
+                    document.getElementById('comprobanteBtn')
+                        .addEventListener('click', descargarComprobante);
+
+                    document.getElementById('calendarBtn')
+                        .addEventListener('click', (event) => {
+                            crearInvitacionGoogleCalendar(event.currentTarget);
+                        });
+
+                }
+            );
+
+        });
+
+    screen.classList.add('fade');
 }
 
 
-/* =====================================================
-   GOOGLE CALENDAR - INICIALIZAR AUTORIZACIÓN
-===================================================== */
+// ======================================
+// COMPROBANTE DESCARGABLE
+// ======================================
 
-function crearInvitacionGoogleCalendar() {
+function descargarComprobante() {
+
+    if (!planSeleccionado) {
+        alert('No encontramos los datos de la cita.');
+        return;
+    }
+
+    const [anio, mes, dia] =
+        planSeleccionado.fecha.split('-').map(Number);
+
+    const fechaElegida = new Date(anio, mes - 1, dia);
+
+    const fechaFormateada =
+        fechaElegida.toLocaleDateString('es-AR', {
+            weekday: 'long',
+            day: '2-digit',
+            month: 'long',
+            year: 'numeric'
+        });
+
+    const fechaEmision =
+        new Date().toLocaleDateString('es-AR', {
+            day: '2-digit',
+            month: 'long',
+            year: 'numeric'
+        });
+
+    const comprobante = `<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comprobante de cita</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 30px;
+        background: #f7f5ff;
+        font-family: 'Segoe UI', Arial, sans-serif;
+        color: #24243a;
+    }
+
+    .comprobante {
+        max-width: 600px;
+        margin: 30px auto;
+        padding: 40px;
+        background: white;
+        border: 1px solid #eeeaff;
+        border-radius: 24px;
+        box-shadow: 0 12px 40px rgba(61,48,110,.10);
+        text-align: center;
+    }
+
+    .icono {
+        font-size: 55px;
+    }
+
+    h1 {
+        color: #6c63ff;
+    }
+
+    .fecha {
+        margin: 28px 0;
+        padding: 22px;
+        background: #f5f4ff;
+        border-radius: 16px;
+        line-height: 2;
+        font-size: 18px;
+    }
+
+    .detalle {
+        color: #77778b;
+        line-height: 1.7;
+    }
+
+    .firma {
+        margin-top: 35px;
+        color: #6c63ff;
+    }
+
+    button {
+        padding: 12px 22px;
+        background: #6c63ff;
+        color: white;
+        border: 0;
+        border-radius: 12px;
+        cursor: pointer;
+        font-size: 15px;
+    }
+
+    @media print {
+        body {
+            background: white;
+            padding: 0;
+        }
+
+        .comprobante {
+            box-shadow: none;
+            border: 1px solid #eee;
+        }
+
+        button {
+            display: none;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+    <main class="comprobante">
+
+        <div class="icono">🎟️</div>
+
+        <h1>Comprobante de cita</h1>
+
+        <p class="detalle">
+            Felix &amp; Karen
+        </p>
+
+        <div class="fecha">
+            📅 <strong>${fechaFormateada}</strong><br>
+            🕒 <strong>${planSeleccionado.hora} hs</strong>
+        </div>
+
+        <h2>¡Cita confirmada!</h2>
+
+        <p class="detalle">
+            Estado: Plan confirmado<br>
+            Fecha de emisión: ${fechaEmision}
+        </p>
+
+        <div class="firma">
+            <strong>¡Nos vemos!</strong>
+        </div>
+
+        <br><br>
+
+        <button onclick="window.print()">
+            Guardar como PDF / Imprimir
+        </button>
+
+    </main>
+
+</body>
+</html>`;
+
+    const archivo = new Blob(
+        [comprobante],
+        { type: 'text/html;charset=utf-8' }
+    );
+
+    const url = URL.createObjectURL(archivo);
+
+    const enlace = document.createElement('a');
+
+    enlace.href = url;
+    enlace.download = 'comprobante_cita_Felix_Karen.html';
+
+    document.body.appendChild(enlace);
+
+    enlace.click();
+
+    enlace.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+
+// ======================================
+// GOOGLE CALENDAR - AUTORIZACIÓN
+// ======================================
+
+function crearInvitacionGoogleCalendar(boton) {
 
     if (!planSeleccionado) {
         alert('No encontramos la fecha y hora seleccionadas.');
         return;
     }
 
-    if (!window.google || !google.accounts || !google.accounts.oauth2) {
+    if (
+        !window.google ||
+        !google.accounts ||
+        !google.accounts.oauth2
+    ) {
         alert(
             'Google todavía se está cargando. ' +
             'Esperá unos segundos e intentá nuevamente.'
@@ -578,13 +957,24 @@ function crearInvitacionGoogleCalendar() {
         return;
     }
 
-    const boton = document.getElementById('btnGoogleCalendar');
-    const estado = document.getElementById('estadoCalendar');
+    const estado = document.getElementById('calendarStatus');
 
-    estado.textContent =
-        'Se abrirá Google para que puedas autorizar la creación del evento. 💜';
+    if (boton.disabled) return;
+
+    const contenidoOriginal = boton.innerHTML;
 
     boton.disabled = true;
+
+    boton.innerHTML =
+        '<span class="spinner"></span>Conectando con Google...';
+
+    estado.textContent =
+        'Se abrirá Google para que puedas autorizar la creación del evento.';
+
+    function restaurarBoton() {
+        boton.disabled = false;
+        boton.innerHTML = contenidoOriginal;
+    }
 
     try {
 
@@ -604,14 +994,15 @@ function crearInvitacionGoogleCalendar() {
                         'No se pudo obtener autorización de Google. ' +
                         'Podés intentarlo nuevamente.';
 
-                    boton.disabled = false;
+                    restaurarBoton();
+
                     return;
                 }
 
                 try {
 
-                    estado.textContent =
-                        'Creando la invitación en Google Calendar...';
+                    boton.innerHTML =
+                        '<span class="spinner"></span>Creando evento...';
 
                     await insertarEventoCalendar(
                         tokenResponse.access_token
@@ -619,10 +1010,7 @@ function crearInvitacionGoogleCalendar() {
 
                 } catch (error) {
 
-                    console.error(
-                        'Error al crear evento:',
-                        error
-                    );
+                    console.error('Error al crear evento:', error);
 
                     estado.textContent =
                         'No se pudo crear el evento. ' +
@@ -630,7 +1018,7 @@ function crearInvitacionGoogleCalendar() {
 
                 } finally {
 
-                    boton.disabled = false;
+                    restaurarBoton();
                 }
             },
 
@@ -640,13 +1028,12 @@ function crearInvitacionGoogleCalendar() {
 
                 estado.textContent =
                     'No se pudo completar el acceso a Google. ' +
-                    'Intentá nuevamente.';
+                    'Podés intentarlo nuevamente.';
 
-                boton.disabled = false;
+                restaurarBoton();
             }
         });
 
-        // Fuerza a seleccionar una cuenta de Google
         tokenClient.requestAccessToken({
             prompt: 'select_account'
         });
@@ -658,22 +1045,21 @@ function crearInvitacionGoogleCalendar() {
         estado.textContent =
             'Ocurrió un error al iniciar Google Calendar.';
 
-        boton.disabled = false;
+        restaurarBoton();
     }
 }
 
 
-/* =====================================================
-   GOOGLE CALENDAR - CONSTRUIR FECHAS
-===================================================== */
+// ======================================
+// GOOGLE CALENDAR - FECHAS
+// ======================================
 
 function construirFechaHora(fecha, hora, horasAdicionales = 0) {
 
     const [anio, mes, dia] = fecha.split('-').map(Number);
+
     const [horas, minutos] = hora.split(':').map(Number);
 
-    // Se calcula usando UTC para evitar depender de la zona horaria
-    // configurada en el dispositivo.
     const fechaUTC = new Date(Date.UTC(
         anio,
         mes - 1,
@@ -683,18 +1069,30 @@ function construirFechaHora(fecha, hora, horasAdicionales = 0) {
     ));
 
     const nuevoAnio = fechaUTC.getUTCFullYear();
-    const nuevoMes = String(fechaUTC.getUTCMonth() + 1).padStart(2, '0');
-    const nuevoDia = String(fechaUTC.getUTCDate()).padStart(2, '0');
-    const nuevasHoras = String(fechaUTC.getUTCHours()).padStart(2, '0');
-    const nuevosMinutos = String(fechaUTC.getUTCMinutes()).padStart(2, '0');
+
+    const nuevoMes = String(
+        fechaUTC.getUTCMonth() + 1
+    ).padStart(2, '0');
+
+    const nuevoDia = String(
+        fechaUTC.getUTCDate()
+    ).padStart(2, '0');
+
+    const nuevasHoras = String(
+        fechaUTC.getUTCHours()
+    ).padStart(2, '0');
+
+    const nuevosMinutos = String(
+        fechaUTC.getUTCMinutes()
+    ).padStart(2, '0');
 
     return `${nuevoAnio}-${nuevoMes}-${nuevoDia}T${nuevasHoras}:${nuevosMinutos}:00-03:00`;
 }
 
 
-/* =====================================================
-   GOOGLE CALENDAR - CREAR EVENTO
-===================================================== */
+// ======================================
+// GOOGLE CALENDAR - CREAR EVENTO
+// ======================================
 
 async function insertarEventoCalendar(accessToken) {
 
@@ -703,7 +1101,6 @@ async function insertarEventoCalendar(accessToken) {
         planSeleccionado.hora
     );
 
-    // Duración estimada: 2 horas
     const fin = construirFechaHora(
         planSeleccionado.fecha,
         planSeleccionado.hora,
@@ -712,11 +1109,11 @@ async function insertarEventoCalendar(accessToken) {
 
     const evento = {
 
-        summary: 'Una salida especial 💜',
+        summary: 'Cita - Felix y Karen',
 
         description:
-            '¡Tenemos una salida pendiente! 😊\n\n' +
-            'Plan organizado a través de una invitación especial.',
+            'Tenemos una cita pendiente.\n\n' +
+            'Plan organizado a través de una invitación web.',
 
         start: {
             dateTime: inicio,
@@ -729,18 +1126,13 @@ async function insertarEventoCalendar(accessToken) {
         },
 
         attendees: [
-            {
-                email: CORREO_INVITADO
-            }
+            { email: CORREO_INVITADO }
         ],
 
         reminders: {
             useDefault: false,
             overrides: [
-                {
-                    method: 'popup',
-                    minutes: 30
-                }
+                { method: 'popup', minutes: 30 }
             ]
         }
     };
@@ -773,13 +1165,12 @@ async function insertarEventoCalendar(accessToken) {
 
     console.log('Evento creado:', resultado);
 
-    const estado = document.getElementById('estadoCalendar');
+    const estado = document.getElementById('calendarStatus');
 
     estado.innerHTML =
-        '💜 ¡La invitación fue creada en Google Calendar!<br>' +
+        '¡La invitación fue creada en Google Calendar!<br>' +
         'Se agregó a flixromer443@gmail.com como invitado.';
 
-    // Si Google devuelve un enlace al evento, lo mostramos.
     if (resultado.htmlLink) {
 
         const enlace = document.createElement('a');
@@ -789,20 +1180,15 @@ async function insertarEventoCalendar(accessToken) {
         enlace.rel = 'noopener noreferrer';
         enlace.textContent = 'Ver evento en Google Calendar';
 
-        enlace.style.display = 'inline-block';
-        enlace.style.marginTop = '12px';
-        enlace.style.color = '#7041d8';
-        enlace.style.fontWeight = '600';
-
         estado.appendChild(document.createElement('br'));
         estado.appendChild(enlace);
     }
 }
 
 
-/* =====================================================
-   MENSAJES DE ERROR
-===================================================== */
+// ======================================
+// MENSAJES DE ERROR DE GOOGLE
+// ======================================
 
 function obtenerMensajeError(error) {
 
@@ -830,53 +1216,164 @@ function obtenerMensajeError(error) {
 }
 
 
-/* =====================================================
-   DESCARGAR REGISTROS LOCALES EN JSON
-===================================================== */
+// ======================================
+// PRIMERA RESPUESTA: SÍ
+// ======================================
 
-function descargarRegistros() {
+document.getElementById('yesBtn')
+    .addEventListener('click', () => {
 
-    const registros = JSON.parse(
-        localStorage.getItem('invitacion_respuestas') || '[]'
-    );
+        mostrarSelectorFecha('acepto_directamente');
 
-    const contenido = JSON.stringify(registros, null, 2);
-
-    const archivo = new Blob(
-        [contenido],
-        { type: 'application/json' }
-    );
-
-    const url = URL.createObjectURL(archivo);
-
-    const enlace = document.createElement('a');
-
-    enlace.href = url;
-    enlace.download = 'respuestas_invitacion.json';
-
-    enlace.click();
-
-    URL.revokeObjectURL(url);
-}
+    });
 
 
-/* =====================================================
-   CONFIGURAR FECHA MÍNIMA
-===================================================== */
+// ======================================
+// PRIMERA RESPUESTA: NO
+// ======================================
 
-(function configurarFechaMinima() {
+document.getElementById('noBtn')
+    .addEventListener('click', async (event) => {
 
-    const fechaInput = document.getElementById('fecha');
+        const boton = event.currentTarget;
 
-    const hoy = new Date();
+        await ejecutarConCarga(
+            boton,
+            'Guardando...',
+            async () => {
 
-    const anio = hoy.getFullYear();
-    const mes = String(hoy.getMonth() + 1).padStart(2, '0');
-    const dia = String(hoy.getDate()).padStart(2, '0');
+                const guardado = await guardarRespuesta(
+                    'no',
+                    'respuesta_inicial'
+                );
 
-    fechaInput.min = `${anio}-${mes}-${dia}`;
+                if (!guardado) return;
 
-})();
+                mostrar(
+                    '🥺',
+                    '¿Estás segura?',
+                    'Está bien si no te interesa; solo quería preguntarte. ¿Querés pensarlo un poquito?',
+
+                    `
+                        <button class="yes" id="maybeBtn">
+                            Bueno, lo pienso 🤔
+                        </button>
+
+                        <button class="no" id="noFinalBtn">
+                            Sí, estoy segura
+                        </button>
+                    `
+                );
+
+                // SI QUIERE PENSARLO
+
+                document.getElementById('maybeBtn')
+                    .addEventListener('click', () => {
+
+                        mostrarSelectorFecha(
+                            'acepto_despues_de_pensarlo'
+                        );
+
+                    });
+
+                // SI VUELVE A DECIR QUE NO
+
+                document.getElementById('noFinalBtn')
+                    .addEventListener('click', async (event) => {
+
+                        const botonNo = event.currentTarget;
+
+                        await ejecutarConCarga(
+                            botonNo,
+                            'Guardando...',
+                            async () => {
+
+                                const guardado = await guardarRespuesta(
+                                    'no',
+                                    'confirmacion'
+                                );
+
+                                if (!guardado) return;
+
+                                mostrar(
+                                    '🥹',
+                                    '¿Porfis? 💜',
+                                    'Prometo que la idea es pasar un lindo momento, sin presión. ¿Me darías una oportunidad?',
+
+                                    `
+                                        <button class="yes" id="porfisYesBtn">
+                                            Bueno, ¡vamos! 😊
+                                        </button>
+
+                                        <button class="no" id="porfisNoBtn">
+                                            No, de verdad
+                                        </button>
+                                    `
+                                );
+
+                                // ACEPTA DESPUÉS DEL PORFIS
+
+                                document.getElementById('porfisYesBtn')
+                                    .addEventListener('click', () => {
+
+                                        mostrarSelectorFecha(
+                                            'acepto_despues_del_porfis'
+                                        );
+
+                                    });
+
+                                // RECHAZO DEFINITIVO
+
+                                document.getElementById('porfisNoBtn')
+                                    .addEventListener('click', async (event) => {
+
+                                        const botonFinal = event.currentTarget;
+
+                                        await ejecutarConCarga(
+                                            botonFinal,
+                                            'Registrando...',
+                                            async () => {
+
+                                                const guardadoFinal =
+                                                    await guardarRespuesta(
+                                                        'no',
+                                                        'respuesta_final'
+                                                    );
+
+                                                if (!guardadoFinal) return;
+
+                                                mostrar(
+                                                    '🤝',
+                                                    'Está todo bien, de verdad',
+                                                    'Gracias por ser sincera. No voy a insistir. ¡Que tengas un lindo día! 😊',
+
+                                                    `
+                                                        <button class="download" id="downloadBtn">
+                                                            Descargar registro JSON
+                                                        </button>
+                                                    `
+                                                );
+
+                                                document.getElementById('downloadBtn')
+                                                    .addEventListener(
+                                                        'click',
+                                                        descargarJSON
+                                                    );
+
+                                            }
+                                        );
+
+                                    });
+
+                            }
+                        );
+
+                    });
+
+            }
+        );
+
+    });
 
 </script>
 
