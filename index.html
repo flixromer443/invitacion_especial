@@ -1,0 +1,697 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una invitación para vos 💜</title>
+
+<style>
+:root {
+    --ink: #24243a;
+    --muted: #77778b;
+    --accent: #6c63ff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    font-family: "Segoe UI", sans-serif;
+    color: var(--ink);
+    background:
+        radial-gradient(circle at 12% 18%, #ffe1e9 0 9%, transparent 9.3%),
+        radial-gradient(circle at 88% 82%, #e2e0ff 0 11%, transparent 11.3%),
+        linear-gradient(135deg, #f7f5ff, #fff7f2);
+    overflow-x: hidden;
+}
+
+.float {
+    position: fixed;
+    font-size: 35px;
+    opacity: .8;
+    animation: bob 4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.f1 { top: 9%; left: 9%; }
+.f2 { top: 17%; right: 11%; animation-delay: 1s; }
+.f3 { bottom: 12%; left: 13%; animation-delay: 2s; }
+.f4 { bottom: 16%; right: 8%; animation-delay: .5s; }
+
+@keyframes bob {
+    0%,100% { translate: 0 0; }
+    50% { translate: 0 -12px; }
+}
+
+.card {
+    width: min(100%, 560px);
+    background: rgba(255,255,255,.94);
+    border: 1px solid white;
+    border-radius: 28px;
+    padding: clamp(28px, 6vw, 52px);
+    text-align: center;
+    box-shadow: 0 24px 70px rgba(61,48,110,.13);
+}
+
+.tag {
+    display: inline-flex;
+    padding: 8px 13px;
+    border-radius: 999px;
+    background: #f0efff;
+    color: #5e58c9;
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.sticker {
+    font-size: 62px;
+    margin: 20px 0 8px;
+    display: block;
+}
+
+h1 {
+    font-size: clamp(28px, 6vw, 40px);
+    line-height: 1.12;
+    margin: 12px 0;
+    letter-spacing: -.04em;
+}
+
+p {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.65;
+    margin: 12px auto 26px;
+    max-width: 390px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+button {
+    border: 0;
+    border-radius: 14px;
+    padding: 14px 22px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+button:focus-visible {
+    outline: 3px solid #aaa5ff;
+    outline-offset: 3px;
+}
+
+.yes {
+    color: white;
+    background: var(--accent);
+    box-shadow: 0 9px 20px #6c63ff38;
+}
+
+.yes:hover {
+    background: #554de0;
+}
+
+.no {
+    color: #55556b;
+    background: #f0f0f5;
+}
+
+.no:hover {
+    background: #e7e7ef;
+}
+
+/* SELECTOR DE FECHA Y HORA */
+
+.schedule {
+    width: min(100%, 320px);
+    margin: 8px auto 0;
+    display: grid;
+    gap: 9px;
+    text-align: left;
+}
+
+.schedule label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #55556b;
+    margin-top: 4px;
+}
+
+.schedule input {
+    width: 100%;
+    border: 1px solid #e3e2ee;
+    border-radius: 12px;
+    padding: 12px;
+    font: inherit;
+    color: var(--ink);
+    background: #fbfaff;
+}
+
+.schedule button {
+    margin-top: 9px;
+    width: 100%;
+}
+
+.form-error {
+    color: #bd4661;
+    font-size: 13px;
+    margin: 2px 0 0;
+    text-align: center;
+}
+
+.small {
+    margin-top: 25px;
+    font-size: 12px;
+    color: #a0a0ae;
+}
+
+.hidden {
+    display: none;
+}
+
+.fade {
+    animation: appear .35s ease both;
+}
+
+.download {
+    margin-top: 12px;
+    background: #eeeefe;
+    color: #514bbd;
+    width: 100%;
+}
+
+/* TRES PERRITOS EN UNA SOLA FILA */
+
+.dog-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 5px;
+    width: 100%;
+    margin: 18px auto;
+    overflow: hidden;
+}
+
+.dog-sticker {
+    display: block;
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 120px;
+    height: 135px;
+    object-fit: contain;
+    margin: 0;
+}
+
+/* ANIMACIONES */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 420px) {
+
+    body {
+        padding: 14px;
+    }
+
+    .card {
+        padding: 25px 20px;
+    }
+
+    .buttons {
+        flex-direction: column;
+    }
+
+    .buttons button {
+        width: 100%;
+    }
+
+    .dog-container {
+        gap: 2px;
+        margin: 15px auto;
+    }
+
+    .dog-sticker {
+        height: 105px;
+        max-width: 33.33%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<span class="float f1">✦</span>
+<span class="float f2">🌼</span>
+<span class="float f3">💌</span>
+<span class="float f4">✨</span>
+
+<main class="card">
+
+    <span class="tag">Una propuesta especial ✦</span>
+
+    <section id="screen" class="fade">
+
+        <span class="sticker" id="sticker">👀</span>
+
+        <!-- PREGUNTA INICIAL CON EL NOMBRE DE KAREN -->
+
+        <h1 id="title">Karen, tengo una pregunta para vos...</h1>
+
+        <p id="message">
+            ¿Te gustaría que salgamos algún día?
+            Podemos tomar algo, charlar y pasar un lindo rato. 😊
+        </p>
+
+        <div class="buttons" id="buttons">
+
+            <button class="yes" id="yesBtn">
+                ¡Sí, me encantaría! 💜
+            </button>
+
+            <button class="no" id="noBtn">
+                No por ahora
+            </button>
+
+        </div>
+
+    </section>
+
+    <div class="small">
+        Hecho con un poquito de valentía y buena onda.
+    </div>
+
+</main>
+
+<script>
+
+// ======================================
+// REGISTRO LOCAL DE RESPUESTAS
+// ======================================
+
+const STORAGE_KEY = 'invitacion_respuestas';
+
+function obtenerRespuestas() {
+    try {
+        return JSON.parse(
+            localStorage.getItem(STORAGE_KEY) || '[]'
+        );
+    } catch {
+        return [];
+    }
+}
+
+function guardarRespuesta(respuesta, etapa, plan = null) {
+
+    try {
+
+        const respuestas = obtenerRespuestas();
+
+        const registro = {
+            respuesta: respuesta,
+            etapa: etapa,
+            fecha: new Date().toISOString()
+        };
+
+        if (plan) {
+            registro.plan = plan;
+        }
+
+        respuestas.push(registro);
+
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(respuestas)
+        );
+
+        return true;
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert('No se pudo guardar el registro en este navegador.');
+
+        return false;
+    }
+}
+
+// ======================================
+// DESCARGAR REGISTRO COMO JSON
+// ======================================
+
+function descargarJSON() {
+
+    const respuestas = obtenerRespuestas();
+
+    const contenido = JSON.stringify(
+        respuestas,
+        null,
+        2
+    );
+
+    const archivo = new Blob(
+        [contenido],
+        { type: 'application/json' }
+    );
+
+    const url = URL.createObjectURL(archivo);
+
+    const enlace = document.createElement('a');
+
+    enlace.href = url;
+    enlace.download = 'respuestas.json';
+
+    document.body.appendChild(enlace);
+
+    enlace.click();
+
+    enlace.remove();
+
+    URL.revokeObjectURL(url);
+}
+
+// ======================================
+// ELEMENTOS
+// ======================================
+
+const screen = document.getElementById('screen');
+const sticker = document.getElementById('sticker');
+const title = document.getElementById('title');
+const message = document.getElementById('message');
+const buttons = document.getElementById('buttons');
+
+// ======================================
+// CAMBIAR PANTALLA
+// ======================================
+
+function mostrar(icono, encabezado, texto, acciones = '') {
+
+    screen.classList.remove('fade');
+
+    void screen.offsetWidth;
+
+    sticker.textContent = icono;
+    title.textContent = encabezado;
+    message.textContent = texto;
+    buttons.innerHTML = acciones;
+
+    screen.classList.add('fade');
+}
+
+// ======================================
+// SELECTOR DE FECHA Y HORA
+// ======================================
+
+function mostrarSelectorFecha(origen) {
+
+    screen.classList.remove('fade');
+
+    void screen.offsetWidth;
+
+    sticker.textContent = '🗓️';
+
+    title.textContent = '¡Buenísimo! Coordinemos 😊';
+
+    message.textContent =
+        'Elegí qué día y a qué hora te gustaría que nos veamos.';
+
+    buttons.innerHTML = `
+
+        <div class="schedule">
+
+            <label for="fecha">Fecha</label>
+
+            <input
+                type="date"
+                id="fecha"
+                required
+            >
+
+            <label for="hora">Hora</label>
+
+            <input
+                type="time"
+                id="hora"
+                required
+            >
+
+            <button class="yes" id="confirmarPlan">
+                Confirmar propuesta 💜
+            </button>
+
+            <p class="form-error hidden" id="formError">
+                Elegí una fecha y una hora para continuar.
+            </p>
+
+        </div>
+
+    `;
+
+    const fecha = document.getElementById('fecha');
+    const hora = document.getElementById('hora');
+
+    // Fecha mínima: hoy
+
+    const hoy = new Date();
+
+    const yyyy = hoy.getFullYear();
+    const mm = String(hoy.getMonth() + 1).padStart(2, '0');
+    const dd = String(hoy.getDate()).padStart(2, '0');
+
+    fecha.min = `${yyyy}-${mm}-${dd}`;
+
+    document.getElementById('confirmarPlan')
+        .addEventListener('click', () => {
+
+            const error = document.getElementById('formError');
+
+            if (!fecha.value || !hora.value) {
+                error.classList.remove('hidden');
+                return;
+            }
+
+            if (fecha.value < fecha.min) {
+                error.textContent = 'Elegí una fecha válida.';
+                error.classList.remove('hidden');
+                return;
+            }
+
+            const seleccion = {
+                fecha: fecha.value,
+                hora: hora.value,
+                origen: origen
+            };
+
+            const guardado = guardarRespuesta(
+                'si',
+                origen,
+                seleccion
+            );
+
+            if (!guardado) return;
+
+            const [y, m, d] = fecha.value.split('-');
+
+            // PANTALLA FINAL: PLAN ENCAMINADO
+
+            mostrar(
+                '🥳',
+                '¡Plan encaminado!',
+                `¡Genial! Elegiste el ${d}/${m}/${y} a las ${hora.value}. Después coordinamos el lugar. ¡Qué lindo!`,
+
+                `
+                    <div class="dog-container">
+
+                        <img
+                            src="perrito-bailando.gif"
+                            class="dog-sticker"
+                            alt="Perrito bailando"
+                        >
+
+                        <img
+                            src="perrito-bailando.gif"
+                            class="dog-sticker"
+                            alt="Perrito bailando"
+                        >
+
+                        <img
+                            src="perrito-bailando.gif"
+                            class="dog-sticker"
+                            alt="Perrito bailando"
+                        >
+
+                    </div>
+
+                    <button class="download" id="downloadBtn">
+                        Descargar registro JSON
+                    </button>
+                `
+            );
+
+            document.getElementById('downloadBtn')
+                .addEventListener('click', descargarJSON);
+
+        });
+
+    screen.classList.add('fade');
+}
+
+// ======================================
+// PRIMERA RESPUESTA: SÍ
+// ======================================
+
+document.getElementById('yesBtn')
+    .addEventListener('click', () => {
+
+        mostrarSelectorFecha('acepto_directamente');
+
+    });
+
+// ======================================
+// PRIMERA RESPUESTA: NO
+// ======================================
+
+document.getElementById('noBtn')
+    .addEventListener('click', () => {
+
+        const guardado = guardarRespuesta(
+            'no',
+            'respuesta_inicial'
+        );
+
+        if (!guardado) return;
+
+        mostrar(
+            '🥺',
+            '¿Estás segura?',
+            'Está bien si no te interesa; solo quería preguntarte. ¿Querés pensarlo un poquito?',
+
+            `
+                <button class="yes" id="maybeBtn">
+                    Bueno, lo pienso 🤔
+                </button>
+
+                <button class="no" id="noFinalBtn">
+                    Sí, estoy segura
+                </button>
+            `
+        );
+
+        // SI QUIERE PENSARLO
+
+        document.getElementById('maybeBtn')
+            .addEventListener('click', () => {
+
+                mostrarSelectorFecha(
+                    'acepto_despues_de_pensarlo'
+                );
+
+            });
+
+        // SI VUELVE A DECIR QUE NO
+
+        document.getElementById('noFinalBtn')
+            .addEventListener('click', () => {
+
+                const guardado = guardarRespuesta(
+                    'no',
+                    'confirmacion'
+                );
+
+                if (!guardado) return;
+
+                mostrar(
+                    '🥹',
+                    '¿Porfis? 💜',
+                    'Prometo que la idea es pasar un lindo momento, sin presión. ¿Me darías una oportunidad?',
+
+                    `
+                        <button class="yes" id="porfisYesBtn">
+                            Bueno, ¡vamos! 😊
+                        </button>
+
+                        <button class="no" id="porfisNoBtn">
+                            No, de verdad
+                        </button>
+                    `
+                );
+
+                // ACEPTA DESPUÉS DEL PORFIS
+
+                document.getElementById('porfisYesBtn')
+                    .addEventListener('click', () => {
+
+                        mostrarSelectorFecha(
+                            'acepto_despues_del_porfis'
+                        );
+
+                    });
+
+                // RECHAZO DEFINITIVO
+
+                document.getElementById('porfisNoBtn')
+                    .addEventListener('click', () => {
+
+                        const guardadoFinal = guardarRespuesta(
+                            'no',
+                            'respuesta_final'
+                        );
+
+                        if (!guardadoFinal) return;
+
+                        mostrar(
+                            '🤝',
+                            'Está todo bien, de verdad',
+                            'Gracias por ser sincera. No voy a insistir. ¡Que tengas un lindo día! 😊',
+
+                            `
+                                <button class="download" id="downloadBtn">
+                                    Descargar registro JSON
+                                </button>
+                            `
+                        );
+
+                        document.getElementById('downloadBtn')
+                            .addEventListener('click', descargarJSON);
+
+                    });
+
+            });
+
+    });
+
+</script>
+
+</body>
+</html>

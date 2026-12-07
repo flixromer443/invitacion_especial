@@ -1,0 +1,12 @@
+{
+  "name": "invitacion-para-salir",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Página de invitación con registro de respuestas",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
