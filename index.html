@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Una invitación para vos 💜</title>
+<title>Una pregunta para Jessica 💜</title>
 
 <style>
 :root {
@@ -31,19 +31,22 @@ body {
 
 .float {
     position: fixed;
-    font-size: 35px;
-    opacity: .8;
+    font-size: 32px;
+    opacity: .85;
     animation: bob 4s ease-in-out infinite;
     pointer-events: none;
+    user-select: none;
 }
 
-.f1 { top: 9%; left: 9%; }
-.f2 { top: 17%; right: 11%; animation-delay: 1s; }
-.f3 { bottom: 12%; left: 13%; animation-delay: 2s; }
-.f4 { bottom: 16%; right: 8%; animation-delay: .5s; }
+.f1 { top: 8%; left: 8%; }
+.f2 { top: 15%; right: 10%; animation-delay: 1s; }
+.f3 { bottom: 12%; left: 11%; animation-delay: 2s; }
+.f4 { bottom: 15%; right: 9%; animation-delay: .5s; }
+.f5 { top: 45%; left: 5%; animation-delay: 1.5s; font-size: 26px; }
+.f6 { top: 50%; right: 6%; animation-delay: 2.3s; font-size: 26px; }
 
 @keyframes bob {
-    0%,100% { translate: 0 0; }
+    0%, 100% { translate: 0 0; }
     50% { translate: 0 -12px; }
 }
 
@@ -55,11 +58,15 @@ body {
     padding: clamp(28px, 6vw, 52px);
     text-align: center;
     box-shadow: 0 24px 70px rgba(61,48,110,.13);
+    position: relative;
+    z-index: 1;
 }
 
 .tag {
     display: inline-flex;
-    padding: 8px 13px;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
     border-radius: 999px;
     background: #f0efff;
     color: #5e58c9;
@@ -69,9 +76,20 @@ body {
     text-transform: uppercase;
 }
 
+.zodiac-strip {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+    font-size: 13px;
+    color: #6c63ff;
+    font-weight: 600;
+}
+
 .sticker {
     font-size: 62px;
-    margin: 20px 0 8px;
+    margin: 18px 0 8px;
     display: block;
 }
 
@@ -87,7 +105,7 @@ p {
     font-size: 16px;
     line-height: 1.65;
     margin: 12px auto 26px;
-    max-width: 390px;
+    max-width: 400px;
 }
 
 .buttons {
@@ -108,14 +126,8 @@ button {
     transition: .2s;
 }
 
-button:hover:not(:disabled) {
+button:hover {
     transform: translateY(-2px);
-}
-
-button:disabled {
-    opacity: .65;
-    cursor: wait;
-    transform: none;
 }
 
 button:focus-visible {
@@ -129,63 +141,14 @@ button:focus-visible {
     box-shadow: 0 9px 20px #6c63ff38;
 }
 
-.yes:hover:not(:disabled) { background: #554de0; }
+.yes:hover { background: #554de0; }
 
 .no {
     color: #55556b;
     background: #f0f0f5;
 }
 
-.no:hover:not(:disabled) { background: #e7e7ef; }
-
-/* SELECTOR DE FECHA Y HORA */
-
-.schedule {
-    width: min(100%, 320px);
-    margin: 8px auto 0;
-    display: grid;
-    gap: 9px;
-    text-align: left;
-}
-
-.schedule label {
-    font-size: 13px;
-    font-weight: 700;
-    color: #55556b;
-    margin-top: 4px;
-}
-
-.schedule input {
-    width: 100%;
-    border: 1px solid #e3e2ee;
-    border-radius: 12px;
-    padding: 12px;
-    font: inherit;
-    color: var(--ink);
-    background: #fbfaff;
-}
-
-.schedule button {
-    margin-top: 9px;
-    width: 100%;
-}
-
-.form-error {
-    color: #bd4661;
-    font-size: 13px;
-    margin: 2px 0 0;
-    text-align: center;
-}
-
-.small {
-    margin-top: 25px;
-    font-size: 12px;
-    color: #a0a0ae;
-}
-
-.hidden { display: none; }
-
-.fade { animation: appear .35s ease both; }
+.no:hover { background: #e7e7ef; }
 
 .download {
     margin-top: 12px;
@@ -194,27 +157,15 @@ button:focus-visible {
     width: 100%;
 }
 
-.calendar-button {
-    margin-top: 10px;
-    background: #f0efff;
-    color: #514bbd;
-    width: 100%;
+.download:hover { background: #e4e2fc; }
+
+.small {
+    margin-top: 25px;
+    font-size: 12px;
+    color: #a0a0ae;
 }
 
-.calendar-status {
-    color: #77778b;
-    font-size: 13px;
-    line-height: 1.6;
-    margin: 14px auto 0;
-    overflow-wrap: anywhere;
-}
-
-.calendar-status a {
-    display: inline-block;
-    margin-top: 8px;
-    color: #514bbd;
-    font-weight: 700;
-}
+.fade { animation: appear .35s ease both; }
 
 /* TRES PERRITOS */
 
@@ -238,31 +189,6 @@ button:focus-visible {
     height: 135px;
     object-fit: contain;
     margin: 0;
-}
-
-/* SPINNER */
-
-.spinner {
-    display: inline-block;
-    width: 15px;
-    height: 15px;
-    margin-right: 8px;
-    vertical-align: -3px;
-    border: 2px solid rgba(255,255,255,.4);
-    border-top-color: white;
-    border-radius: 50%;
-    animation: spin .7s linear infinite;
-}
-
-.no .spinner,
-.download .spinner,
-.calendar-button .spinner {
-    border-color: rgba(81,75,189,.25);
-    border-top-color: #514bbd;
-}
-
-@keyframes spin {
-    to { transform: rotate(360deg); }
 }
 
 @keyframes appear {
@@ -297,41 +223,50 @@ button:focus-visible {
         max-width: 33.33%;
     }
 
-    .float { font-size: 26px; }
+    .float { font-size: 24px; }
+    .f5, .f6 { display: none; }
 }
 </style>
 </head>
 
 <body>
 
-<span class="float f1">✦</span>
-<span class="float f2">🌼</span>
-<span class="float f3">💌</span>
-<span class="float f4">✨</span>
+<span class="float f1">♓</span>
+<span class="float f2">♌</span>
+<span class="float f3">🐰</span>
+<span class="float f4">💜</span>
+<span class="float f5">💖</span>
+<span class="float f6">🐇</span>
 
 <main class="card">
 
     <span class="tag">Una propuesta especial ✦</span>
+    <div class="zodiac-strip">
+        <span>♓ Piscis</span>
+        <span>💜</span>
+        <span>Leo ♌</span>
+    </div>
 
     <section id="screen" class="fade">
 
-        <span class="sticker" id="sticker">👀</span>
+        <span class="sticker" id="sticker">🐰</span>
 
         <h1 id="title"></h1>
 
         <p id="message">
-            ¿Te gustaría que salgamos algún día?
-            Podemos tomar algo, charlar y pasar un lindo rato. 😊
+            Entre la magia de Piscis y el corazón gigante de Leo,
+            con vos todo es mucho más lindo.
+            ¿Querés ser mi novia? 💜
         </p>
 
         <div class="buttons" id="buttons">
 
             <button class="yes" id="yesBtn">
-                ¡Sí, me encantaría! 💜
+                ¡Sí, obvio que quiero! 💜
             </button>
 
             <button class="no" id="noBtn">
-                No por ahora
+                Déjame pensarlo...
             </button>
 
         </div>
@@ -339,7 +274,7 @@ button:focus-visible {
     </section>
 
     <div class="small">
-        Hecho con un poquito de valentía y buena onda.
+        Hecho con mucho cariño, conejitos y corazones. 🐰💖
     </div>
 
 </main>
@@ -348,141 +283,11 @@ button:focus-visible {
 
 // ======================================
 // CONFIGURACIÓN GENERAL
-// MODIFICÁ ESTOS VALORES PARA PERSONALIZAR
 // ======================================
 
 const CONFIG = {
-
-    // Nombre de la persona invitada
-    NOMBRE_CHICA: 'Karen',
-
-    // Tu nombre
-    NOMBRE_INVITANTE: 'Felix',
-
-    // Correos que se intentarán precargar en Google Calendar
-    CORREOS_INVITADOS: [
-        'flixromer443@gmail.com',
-        'karen.lorena.perez12321@gmail.com'
-    ],
-
-    // URL de Google Sheets
-    GOOGLE_SCRIPT_URL:
-        'https://script.google.com/macros/s/AKfycbw7CzzlkMFOyYZWHos-YUcgkPAkCg1MC6fWMR635VUFjaOOaP7PS7oUHAIAIxoAPyWk-w/exec',
-
-    // Zona horaria
-    ZONA_HORARIA: 'America/Argentina/Buenos_Aires'
+    NOMBRE_CHICA: 'Jessica'
 };
-
-
-// ======================================
-// VARIABLES INTERNAS
-// ======================================
-
-const STORAGE_KEY = 'invitacion_respuestas';
-
-let planSeleccionado = null;
-
-
-// ======================================
-// REGISTRO LOCAL
-// ======================================
-
-function obtenerRespuestas() {
-    try {
-        return JSON.parse(
-            localStorage.getItem(STORAGE_KEY) || '[]'
-        );
-    } catch (error) {
-        console.error(error);
-        return [];
-    }
-}
-
-
-// ======================================
-// GUARDAR EN LOCALSTORAGE Y GOOGLE SHEETS
-// ======================================
-
-async function guardarRespuesta(respuesta, etapa, plan = null) {
-
-    const registro = {
-        respuesta: respuesta,
-        etapa: etapa,
-        fecha: new Date().toISOString()
-    };
-
-    if (plan) {
-        registro.plan = plan;
-    }
-
-    try {
-        const respuestas = obtenerRespuestas();
-
-        respuestas.push(registro);
-
-        localStorage.setItem(
-            STORAGE_KEY,
-            JSON.stringify(respuestas, null, 2)
-        );
-
-    } catch (error) {
-        console.error('Error al guardar localmente:', error);
-        alert('No se pudo guardar el registro en este navegador.');
-        return false;
-    }
-
-    try {
-        await fetch(CONFIG.GOOGLE_SCRIPT_URL, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: {
-                'Content-Type': 'text/plain;charset=utf-8'
-            },
-            body: JSON.stringify(registro)
-        });
-
-        console.log('Solicitud enviada a Google Sheets.');
-
-    } catch (error) {
-        console.error('Error al enviar a Google Sheets:', error);
-    }
-
-    return true;
-}
-
-
-// ======================================
-// DESCARGAR REGISTROS COMO JSON
-// ======================================
-
-function descargarJSON() {
-
-    const respuestas = obtenerRespuestas();
-
-    const contenido = JSON.stringify(
-        respuestas,
-        null,
-        2
-    );
-
-    const archivo = new Blob(
-        [contenido],
-        { type: 'application/json' }
-    );
-
-    const url = URL.createObjectURL(archivo);
-
-    const enlace = document.createElement('a');
-
-    enlace.href = url;
-    enlace.download = 'respuestas_invitacion.json';
-
-    document.body.appendChild(enlace);
-    enlace.click();
-    enlace.remove();
-
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
 
 
 // ======================================
@@ -495,33 +300,8 @@ const title = document.getElementById('title');
 const message = document.getElementById('message');
 const buttons = document.getElementById('buttons');
 
-// Personalizar la página automáticamente
-document.title = `Una invitación para ${CONFIG.NOMBRE_CHICA} 💜`;
-
-title.textContent =
-    `${CONFIG.NOMBRE_CHICA}, tengo una pregunta para vos...`;
-
-
-// ======================================
-// CONTROL DE CARGA
-// ======================================
-
-async function ejecutarConCarga(boton, texto, accion) {
-
-    if (!boton || boton.disabled) return;
-
-    const original = boton.innerHTML;
-
-    boton.disabled = true;
-    boton.innerHTML = `<span class="spinner"></span>${texto}`;
-
-    try {
-        await accion();
-    } finally {
-        boton.disabled = false;
-        boton.innerHTML = original;
-    }
-}
+document.title = `Una pregunta para ${CONFIG.NOMBRE_CHICA} 💜`;
+title.textContent = `${CONFIG.NOMBRE_CHICA}, tengo una pregunta para vos...`;
 
 
 // ======================================
@@ -529,7 +309,6 @@ async function ejecutarConCarga(boton, texto, accion) {
 // ======================================
 
 function mostrar(icono, encabezado, texto, acciones = '') {
-
     screen.classList.remove('fade');
     void screen.offsetWidth;
 
@@ -543,299 +322,154 @@ function mostrar(icono, encabezado, texto, acciones = '') {
 
 
 // ======================================
-// SELECTOR DE FECHA Y HORA
+// PANTALLA DE CELEBRACIÓN (SÍ)
 // ======================================
 
-function mostrarSelectorFecha(origen) {
+function mostrarSi() {
+    mostrar(
+        '🥳',
+        `¡Oficialmente somos novios, ${CONFIG.NOMBRE_CHICA}!`,
+        'Sabía que el combo Piscis ♓ + Leo ♌ iba a ser invencible. Gracias por decir que sí, te quiero muchísimo 💜🐰',
+        `
+            <div class="dog-container">
+                <img src="perrito-bailando.gif" class="dog-sticker" alt="Perrito bailando">
+                <img src="perrito-bailando.gif" class="dog-sticker" alt="Perrito bailando">
+                <img src="perrito-bailando.gif" class="dog-sticker" alt="Perrito bailando">
+            </div>
 
-    screen.classList.remove('fade');
-    void screen.offsetWidth;
-
-    sticker.textContent = '🗓️';
-
-    title.textContent = '¡Buenísimo! Coordinemos 😊';
-
-    message.textContent =
-        'Elegí qué día y a qué hora te gustaría que nos veamos.';
-
-    buttons.innerHTML = `
-        <div class="schedule">
-
-            <label for="fecha">Fecha</label>
-
-            <input
-                type="date"
-                id="fecha"
-                required
-            >
-
-            <label for="hora">Hora</label>
-
-            <input
-                type="time"
-                id="hora"
-                required
-            >
-
-            <button class="yes" id="confirmarPlan">
-                Confirmar propuesta 💜
+            <button class="download" id="certificadoBtn">
+                📜 Descargar Certificado de Novia
             </button>
+        `
+    );
 
-            <p class="form-error hidden" id="formError">
-                Elegí una fecha y una hora para continuar.
-            </p>
-
-        </div>
-    `;
-
-    const fecha = document.getElementById('fecha');
-    const hora = document.getElementById('hora');
-
-    const hoy = new Date();
-
-    const yyyy = hoy.getFullYear();
-    const mm = String(hoy.getMonth() + 1).padStart(2, '0');
-    const dd = String(hoy.getDate()).padStart(2, '0');
-
-    fecha.min = `${yyyy}-${mm}-${dd}`;
-
-    document.getElementById('confirmarPlan')
-        .addEventListener('click', async (event) => {
-
-            const boton = event.currentTarget;
-            const error = document.getElementById('formError');
-
-            if (!fecha.value || !hora.value) {
-                error.textContent =
-                    'Elegí una fecha y una hora para continuar.';
-                error.classList.remove('hidden');
-                return;
-            }
-
-            if (fecha.value < fecha.min) {
-                error.textContent = 'Elegí una fecha válida.';
-                error.classList.remove('hidden');
-                return;
-            }
-
-            const [anio, mes, dia] =
-                fecha.value.split('-').map(Number);
-
-            const [horas, minutos] =
-                hora.value.split(':').map(Number);
-
-            const fechaElegida =
-                new Date(anio, mes - 1, dia);
-
-            const ahora = new Date();
-
-            const hoyActual = new Date(
-                ahora.getFullYear(),
-                ahora.getMonth(),
-                ahora.getDate()
-            );
-
-            if (fechaElegida.getTime() === hoyActual.getTime()) {
-
-                if (
-                    horas < ahora.getHours() ||
-                    (
-                        horas === ahora.getHours() &&
-                        minutos <= ahora.getMinutes()
-                    )
-                ) {
-                    error.textContent =
-                        'Elegí un horario que todavía no haya pasado.';
-                    error.classList.remove('hidden');
-                    return;
-                }
-            }
-
-            error.classList.add('hidden');
-
-            await ejecutarConCarga(
-                boton,
-                'Confirmando...',
-                async () => {
-
-                    planSeleccionado = {
-                        fecha: fecha.value,
-                        hora: hora.value
-                    };
-
-                    const seleccion = {
-                        fecha: fecha.value,
-                        hora: hora.value,
-                        origen: origen
-                    };
-
-                    const guardado = await guardarRespuesta(
-                        'si',
-                        'plan_confirmado',
-                        seleccion
-                    );
-
-                    if (!guardado) return;
-
-                    const fechaFormateada =
-                        fechaElegida.toLocaleDateString('es-AR', {
-                            day: '2-digit',
-                            month: 'long',
-                            year: 'numeric'
-                        });
-
-                    mostrar(
-                        '🥳',
-                        '¡Plan encaminado!',
-                        `¡Genial! Elegiste el ${fechaFormateada} a las ${hora.value}. Después coordinamos el lugar. ¡Qué lindo!`,
-                        `
-                            <div class="dog-container">
-
-                                <img
-                                    src="perrito-bailando.gif"
-                                    class="dog-sticker"
-                                    alt="Perrito bailando"
-                                >
-
-                                <img
-                                    src="perrito-bailando.gif"
-                                    class="dog-sticker"
-                                    alt="Perrito bailando"
-                                >
-
-                                <img
-                                    src="perrito-bailando.gif"
-                                    class="dog-sticker"
-                                    alt="Perrito bailando"
-                                >
-
-                            </div>
-
-                            <button class="download" id="comprobanteBtn">
-                                🎟️ Descargar comprobante de cita
-                            </button>
-
-                            <button class="calendar-button" id="calendarBtn">
-                                📅 Agregar a Google Calendar
-                            </button>
-
-                            <div class="calendar-status" id="calendarStatus">
-                                Si querés, también podemos agregar la cita
-                                a Google Calendar. Es totalmente opcional.
-                            </div>
-                        `
-                    );
-
-                    document.getElementById('comprobanteBtn')
-                        .addEventListener(
-                            'click',
-                            descargarComprobante
-                        );
-
-                    document.getElementById('calendarBtn')
-                        .addEventListener('click', (event) => {
-                            crearInvitacionGoogleCalendar(event.currentTarget);
-                        });
-
-                }
-            );
-
-        });
-
-    screen.classList.add('fade');
+    document.getElementById('certificadoBtn')
+        .addEventListener('click', descargarCertificado);
 }
 
 
 // ======================================
-// COMPROBANTE DESCARGABLE
+// CERTIFICADO DE NOVIA DESCARGABLE
 // ======================================
 
-function descargarComprobante() {
+function descargarCertificado() {
 
-    if (!planSeleccionado) {
-        alert('No encontramos los datos de la cita.');
-        return;
-    }
+    const fechaEmision = new Date().toLocaleDateString('es-AR', {
+        weekday: 'long',
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric'
+    });
 
-    const [anio, mes, dia] =
-        planSeleccionado.fecha.split('-').map(Number);
-
-    const fechaElegida =
-        new Date(anio, mes - 1, dia);
-
-    const fechaFormateada =
-        fechaElegida.toLocaleDateString('es-AR', {
-            weekday: 'long',
-            day: '2-digit',
-            month: 'long',
-            year: 'numeric'
-        });
-
-    const fechaEmision =
-        new Date().toLocaleDateString('es-AR', {
-            day: '2-digit',
-            month: 'long',
-            year: 'numeric'
-        });
-
-    const comprobante = `<!DOCTYPE html>
+    const certificado = `<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Comprobante de cita</title>
+<title>Certificado Oficial de Novia - ${CONFIG.NOMBRE_CHICA}</title>
 
 <style>
     body {
         margin: 0;
         padding: 30px;
-        background: #f7f5ff;
+        background:
+            radial-gradient(circle at 12% 18%, #ffe1e9 0 9%, transparent 9.3%),
+            radial-gradient(circle at 88% 82%, #e2e0ff 0 11%, transparent 11.3%),
+            linear-gradient(135deg, #f7f5ff, #fff7f2);
         font-family: 'Segoe UI', Arial, sans-serif;
         color: #24243a;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
     }
 
-    .comprobante {
-        max-width: 600px;
-        margin: 30px auto;
-        padding: 40px;
-        background: white;
-        border: 1px solid #eeeaff;
-        border-radius: 24px;
-        box-shadow: 0 12px 40px rgba(61,48,110,.10);
+    .certificado {
+        max-width: 640px;
+        width: 100%;
+        padding: 46px 40px;
+        background: rgba(255,255,255,.96);
+        border: 3px dashed #aaa5ff;
+        border-radius: 28px;
+        box-shadow: 0 24px 70px rgba(61,48,110,.13);
         text-align: center;
     }
 
-    .icono { font-size: 55px; }
+    .iconos {
+        font-size: 42px;
+        margin-bottom: 10px;
+    }
 
-    h1 { color: #6c63ff; }
+    .sello {
+        display: inline-block;
+        padding: 7px 14px;
+        border-radius: 999px;
+        background: #f0efff;
+        color: #5e58c9;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: .05em;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+    }
 
-    .fecha {
-        margin: 28px 0;
-        padding: 22px;
+    h1 {
+        color: #6c63ff;
+        font-size: 32px;
+        margin: 8px 0 18px;
+        letter-spacing: -.03em;
+    }
+
+    .nombre {
+        font-size: 34px;
+        font-weight: 800;
+        color: #24243a;
+        margin: 14px 0;
+        padding: 12px;
         background: #f5f4ff;
         border-radius: 16px;
-        line-height: 2;
-        font-size: 18px;
     }
 
     .detalle {
-        color: #77778b;
-        line-height: 1.7;
+        color: #55556b;
+        line-height: 1.75;
+        font-size: 16px;
+        max-width: 480px;
+        margin: 16px auto;
     }
 
-    .firma {
-        margin-top: 35px;
+    .zodiaco {
+        margin: 22px 0;
+        font-size: 18px;
+        font-weight: 700;
         color: #6c63ff;
     }
 
+    .fecha {
+        margin-top: 20px;
+        padding: 14px;
+        background: #fff7f2;
+        border-radius: 14px;
+        font-size: 14px;
+        color: #77778b;
+    }
+
+    .firma {
+        margin-top: 28px;
+        font-size: 16px;
+        color: #6c63ff;
+        font-weight: 700;
+    }
+
     button {
-        padding: 12px 22px;
+        margin-top: 26px;
+        padding: 13px 24px;
         background: #6c63ff;
         color: white;
         border: 0;
         border-radius: 12px;
         cursor: pointer;
         font-size: 15px;
+        font-weight: 700;
     }
 
     @media print {
@@ -843,12 +477,10 @@ function descargarComprobante() {
             background: white;
             padding: 0;
         }
-
-        .comprobante {
+        .certificado {
             box-shadow: none;
-            border: 1px solid #eee;
+            border: 2px dashed #aaa5ff;
         }
-
         button { display: none; }
     }
 </style>
@@ -856,33 +488,35 @@ function descargarComprobante() {
 
 <body>
 
-    <main class="comprobante">
+    <main class="certificado">
 
-        <div class="icono">🎟️</div>
+        <div class="iconos">🐰 💜 🐇</div>
+        <div class="sello">Documento Oficial de Amor</div>
 
-        <h1>Comprobante de cita</h1>
+        <h1>Certificado de Novia</h1>
 
         <p class="detalle">
-            ${CONFIG.NOMBRE_INVITANTE} &amp; ${CONFIG.NOMBRE_CHICA}
+            Por medio del presente documento se deja constancia de que:
         </p>
+
+        <div class="nombre">${CONFIG.NOMBRE_CHICA}</div>
+
+        <p class="detalle">
+            Aceptó oficialmente ser la novia más linda del universo,
+            con derecho ilimitado a abrazos, besos, mimos, risas
+            y aventuras juntos.
+        </p>
+
+        <div class="zodiaco">♓ Piscis &nbsp;💜&nbsp; Leo ♌</div>
 
         <div class="fecha">
-            📅 <strong>${fechaFormateada}</strong><br>
-            🕒 <strong>${planSeleccionado.hora} hs</strong>
+            Emitido el: <strong>${fechaEmision}</strong><br>
+            Estado: <strong>100% Confirmado y Sin Devoluciones</strong>
         </div>
-
-        <h2>¡Cita confirmada!</h2>
-
-        <p class="detalle">
-            Estado: Plan confirmado<br>
-            Fecha de emisión: ${fechaEmision}
-        </p>
 
         <div class="firma">
-            <strong>¡Nos vemos!</strong>
+            Con todo mi corazón 💖
         </div>
-
-        <br><br>
 
         <button onclick="window.print()">
             Guardar como PDF / Imprimir
@@ -894,17 +528,15 @@ function descargarComprobante() {
 </html>`;
 
     const archivo = new Blob(
-        [comprobante],
+        [certificado],
         { type: 'text/html;charset=utf-8' }
     );
 
     const url = URL.createObjectURL(archivo);
-
     const enlace = document.createElement('a');
 
     enlace.href = url;
-    enlace.download =
-        `comprobante_cita_${CONFIG.NOMBRE_INVITANTE}_${CONFIG.NOMBRE_CHICA}.html`
+    enlace.download = `certificado_de_novia_${CONFIG.NOMBRE_CHICA}.html`
         .replace(/\s+/g, '_');
 
     document.body.appendChild(enlace);
@@ -916,250 +548,50 @@ function descargarComprobante() {
 
 
 // ======================================
-// GOOGLE CALENDAR - SIN OAUTH
-// ======================================
-
-function formatearHoraCalendar(fecha) {
-
-    const anio = fecha.getFullYear();
-
-    const mes = String(
-        fecha.getMonth() + 1
-    ).padStart(2, '0');
-
-    const dia = String(
-        fecha.getDate()
-    ).padStart(2, '0');
-
-    const hora = String(
-        fecha.getHours()
-    ).padStart(2, '0');
-
-    const minutos = String(
-        fecha.getMinutes()
-    ).padStart(2, '0');
-
-    return `${anio}${mes}${dia}T${hora}${minutos}00`;
-}
-
-function crearInvitacionGoogleCalendar(boton) {
-
-    if (!planSeleccionado) {
-        alert('No encontramos la fecha y hora seleccionadas.');
-        return;
-    }
-
-    const estado =
-        document.getElementById('calendarStatus');
-
-    const [anio, mes, dia] =
-        planSeleccionado.fecha.split('-').map(Number);
-
-    const [horas, minutos] =
-        planSeleccionado.hora.split(':').map(Number);
-
-    // Fecha y hora local de Argentina.
-    const inicio = new Date(
-        anio,
-        mes - 1,
-        dia,
-        horas,
-        minutos
-    );
-
-    // La cita dura dos horas.
-    const fin = new Date(inicio);
-    fin.setHours(fin.getHours() + 2);
-
-    const fechas =
-        `${formatearHoraCalendar(inicio)}/${formatearHoraCalendar(fin)}`;
-
-    const parametros = new URLSearchParams({
-        action: 'TEMPLATE',
-
-        text: `Cita - ${CONFIG.NOMBRE_INVITANTE} y ${CONFIG.NOMBRE_CHICA}`,
-
-        dates: fechas,
-
-        details:
-            `Tenemos una cita pendiente entre ${CONFIG.NOMBRE_INVITANTE} y ${CONFIG.NOMBRE_CHICA}.\n\n` +
-            'Plan organizado a través de una invitación web.',
-
-        ctz: CONFIG.ZONA_HORARIA,
-
-        add: CONFIG.CORREOS_INVITADOS.join(',')
-    });
-
-    const url =
-        'https://calendar.google.com/calendar/render?' +
-        parametros.toString();
-
-    estado.textContent =
-        'Abriendo Google Calendar con la fecha, la hora y los invitados preparados...';
-
-    // Se abre desde la acción directa de la usuaria.
-    const ventana = window.open(url, '_blank');
-
-    if (ventana) {
-        estado.innerHTML =
-            'Google Calendar se abrió con la cita preparada. ' +
-            'Revisá los datos y presioná <strong>Guardar</strong>.';
-    } else {
-        estado.innerHTML =
-            'El navegador bloqueó la ventana emergente. ' +
-            'Permití las ventanas emergentes para este sitio e intentá nuevamente.';
-    }
-}
-
-
-// ======================================
-// PRIMERA RESPUESTA: SÍ
+// EVENTOS DE LOS BOTONES
 // ======================================
 
 document.getElementById('yesBtn')
-    .addEventListener('click', () => {
-        mostrarSelectorFecha('acepto_directamente');
-    });
-
-
-// ======================================
-// PRIMERA RESPUESTA: NO
-// ======================================
+    .addEventListener('click', mostrarSi);
 
 document.getElementById('noBtn')
-    .addEventListener('click', async (event) => {
+    .addEventListener('click', () => {
 
-        const boton = event.currentTarget;
+        mostrar(
+            '🥺',
+            '¿Segura que lo querés pensar?',
+            'Mirá que los conejitos ya se pusieron tristes... y el destino entre Piscis ♓ y Leo ♌ dice que sí 💜',
+            `
+                <button class="yes" id="yesBtn2">
+                    Bueno sí, quiero 💜
+                </button>
 
-        await ejecutarConCarga(
-            boton,
-            'Guardando...',
-            async () => {
-
-                const guardado = await guardarRespuesta(
-                    'no',
-                    'respuesta_inicial'
-                );
-
-                if (!guardado) return;
-
-                mostrar(
-                    '🥺',
-                    '¿Estás segura?',
-                    'Está bien si no te interesa; solo quería preguntarte. ¿Querés pensarlo un poquito?',
-                    `
-                        <button class="yes" id="maybeBtn">
-                            Bueno, lo pienso 🤔
-                        </button>
-
-                        <button class="no" id="noFinalBtn">
-                            Sí, estoy segura
-                        </button>
-                    `
-                );
-
-                // SI QUIERE PENSARLO
-
-                document.getElementById('maybeBtn')
-                    .addEventListener('click', () => {
-                        mostrarSelectorFecha(
-                            'acepto_despues_de_pensarlo'
-                        );
-                    });
-
-                // SI VUELVE A DECIR QUE NO
-
-                document.getElementById('noFinalBtn')
-                    .addEventListener('click', async (event) => {
-
-                        const botonNo = event.currentTarget;
-
-                        await ejecutarConCarga(
-                            botonNo,
-                            'Guardando...',
-                            async () => {
-
-                                const guardado = await guardarRespuesta(
-                                    'no',
-                                    'confirmacion'
-                                );
-
-                                if (!guardado) return;
-
-                                mostrar(
-                                    '🥹',
-                                    '¿Porfis? 💜',
-                                    'Prometo que la idea es pasar un lindo momento, sin presión. ¿Me darías una oportunidad?',
-                                    `
-                                        <button class="yes" id="porfisYesBtn">
-                                            Bueno, ¡vamos! 😊
-                                        </button>
-
-                                        <button class="no" id="porfisNoBtn">
-                                            No, de verdad
-                                        </button>
-                                    `
-                                );
-
-                                // ACEPTA DESPUÉS DEL PORFIS
-
-                                document.getElementById('porfisYesBtn')
-                                    .addEventListener('click', () => {
-                                        mostrarSelectorFecha(
-                                            'acepto_despues_del_porfis'
-                                        );
-                                    });
-
-                                // RECHAZO DEFINITIVO
-
-                                document.getElementById('porfisNoBtn')
-                                    .addEventListener('click', async (event) => {
-
-                                        const botonFinal = event.currentTarget;
-
-                                        await ejecutarConCarga(
-                                            botonFinal,
-                                            'Registrando...',
-                                            async () => {
-
-                                                const guardadoFinal =
-                                                    await guardarRespuesta(
-                                                        'no',
-                                                        'respuesta_final'
-                                                    );
-
-                                                if (!guardadoFinal) return;
-
-                                                mostrar(
-                                                    '🤝',
-                                                    'Está todo bien, de verdad',
-                                                    'Gracias por ser sincera. No voy a insistir. ¡Que tengas un lindo día! 😊',
-                                                    `
-                                                        <button class="download" id="downloadBtn">
-                                                            Descargar registro JSON
-                                                        </button>
-                                                    `
-                                                );
-
-                                                document.getElementById('downloadBtn')
-                                                    .addEventListener(
-                                                        'click',
-                                                        descargarJSON
-                                                    );
-
-                                            }
-                                        );
-
-                                    });
-
-                            }
-                        );
-
-                    });
-
-            }
+                <button class="no" id="noBtn2">
+                    Un poquito más...
+                </button>
+            `
         );
 
+        document.getElementById('yesBtn2')
+            .addEventListener('click', mostrarSi);
+
+        document.getElementById('noBtn2')
+            .addEventListener('click', () => {
+
+                mostrar(
+                    '🐰',
+                    `¡Porfis, ${CONFIG.NOMBRE_CHICA}! 💜`,
+                    'Prometo cuidarte, hacerte reír y llenarte de corazones todos los días. ¿Ahora sí?',
+                    `
+                        <button class="yes" id="yesBtn3">
+                            ¡SÍ, AHORA SÍ! 💖
+                        </button>
+                    `
+                );
+
+                document.getElementById('yesBtn3')
+                    .addEventListener('click', mostrarSi);
+            });
     });
 
 </script>
